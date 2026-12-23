@@ -14,6 +14,27 @@
   <a href="https://discord.gg/r6vBWKAqCK"><img src="https://img.shields.io/badge/Discord-5865F2?style=for-the-badge&logo=discord&logoColor=white" alt="Discord"></a>&nbsp;<a href="https://ko-fi.com/igawa6"><img src="https://img.shields.io/badge/Support_me_on_Ko--fi-F16061?style=for-the-badge&logo=ko-fi&logoColor=white" alt="Ko-fi"></a>
 </div>
 
+> [!IMPORTANT]
+> **Marvel Ultimate Alliance 3: The Black Order (`010060700AC50000`) test build**
+>
+> This fork has a tested profile for **Marvel Ultimate Alliance 3: The Black Order, update 4.0.1** (v524288). The profile includes the game's own 60 fps mode, the render-condition fix and the Turnip recommendation. What was tested: [`games/010060700AC50000/README.md`](https://github.com/zerosparrows/peanuts-native/blob/mua3-010060700AC50000/games/010060700AC50000/README.md).
+>
+> **Use the APK:** download [`nxnative-android-mua3test.apk`](https://github.com/zerosparrows/peanuts-native/releases/download/mua3-1.0.0/nxnative-android-mua3test.apk) from the [`mua3-1.0.0` release](https://github.com/zerosparrows/peanuts-native/releases/tag/mua3-1.0.0) (40.5 MB). It is package `dev.nxnative.android.mua3test`, signed with the builder's Android debug key, and includes the MUA3 profile, the on-device packer and Mods & Cheats. Install it, allow All files access, add your own `prod.keys`, firmware and game dump (base + update 4.0.1), then build and play on the phone. It installs beside the official Peanuts Native app and has its own app data folder.
+>
+> **Build and install the APK from the CLI (adb):** requires the tools in [`app/README.md`](https://github.com/zerosparrows/peanuts-native/blob/mua3-010060700AC50000/app/README.md#build-the-apk) (Android SDK/NDK, JDK 21, Rust with the `aarch64-linux-android` target), with Python 3.12 or newer first on `PATH`:
+>
+> ```sh
+> git clone --branch mua3-010060700AC50000 https://github.com/zerosparrows/peanuts-native.git
+> cd peanuts-native
+> packer/android/build.sh <work dir>
+> cd app
+> ./gradlew -PnxGames=010060700AC50000 -PnxApp=mua3test -PnxVersion=0.2.3-mua3 \
+>   -PnxPackEngine=native -PnxPackStage=<work dir>/stage -PnxKits=bundled -PnxModKits=true apk
+> adb install -r out/nxnative-android-mua3test.apk
+> ```
+>
+> The release APK uses the builder's debug key and a local build uses your own debug key, so uninstall the release APK first if Android refuses the install with a signature mismatch. No game data, keys, firmware, saves or shader library are included in the APK; use only your own dump.
+
 > [!NOTE]
 > Peanuts Native is in development. The current release is on the [releases page](https://github.com/igawa6/peanuts-native/releases). It is not affiliated with Nintendo.
 
